@@ -1,25 +1,22 @@
 import re
 import os
 
-def convert_caption_blocks(md_text):
-    pattern = r""">
+def convert_obsidian_captions(md_text):
+    # Matches [!caption] blocks followed by image and caption lines
+    pattern = r'\[!caption\]\s*\n!\[\[(.*?)\|(\d+)\]\]\s*\n(.+)'
     
-\[!caption ?\]
+    def replacer(match):
+        image_path = match.group(1)
+        width = match.group(2)
+        caption = match.group(3)
+        return (
+            f'<figure>\n'
+            f'  <img src="{image_path}" alt="{caption}" width="{width}">\n'
+            f'  <figcaption>{caption}</figcaption>\n'
+            f'</figure>'
+        )
     
-\s*> !
-    
-\[
-    
-\[(.*?)\|(\d+)\]
-    
-\]
-    
-\s*> (.+)"""
-    return re.sub(
-        pattern,
-        r'<figure>\n  <img src="../../Photographs/BlackEncore/\1" alt="\3" width="\2">\n  <figcaption>\3</figcaption>\n</figure>',
-        md_text
-    )
+    return re.sub(pattern, replacer, md_text)
 
 def process_markdown_files(folder):
     for root, _, files in os.walk(folder):
