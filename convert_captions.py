@@ -25,7 +25,7 @@ def process_markdown_files(folder):
                 path = os.path.join(root, file)
                 with open(path, "r", encoding="utf-8") as f:
                     content = f.read()
-                new_content = convert_caption_blocks(content)
+                new_content = convert_obsidian_captions(content)
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(new_content)
 
