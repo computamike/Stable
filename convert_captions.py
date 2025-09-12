@@ -2,19 +2,19 @@ import re
 import os
 
 def convert_caption_blocks(md_text):
-    pattern = r'> 
-
+    pattern = r""">
+    
 \[!caption ?\]
-
+    
 \s*> !
-
+    
 \[
-
+    
 \[(.*?)\|(\d+)\]
-
+    
 \]
-
-\s*> (.+)'
+    
+\s*> (.+)"""
     return re.sub(
         pattern,
         r'<figure>\n  <img src="../../Photographs/BlackEncore/\1" alt="\3" width="\2">\n  <figcaption>\3</figcaption>\n</figure>',
